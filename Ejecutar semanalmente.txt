@@ -1,0 +1,36 @@
+========================================
+EJECUTAR SEMANALMENTE (cada jueves 17:00)
+========================================
+
+Para que el newsletter se ejecute solo cada jueves a las 17:00:
+
+1. Ejecuta UNA VEZ este archivo (doble clic):
+   
+   scripts\programar_tarea_semanal.bat
+
+   Si da error de permisos: clic derecho en el .bat
+   -> Ejecutar como administrador.
+
+2. Listo. El Programador de tareas de Windows lanzara
+   scraper + envio de correo cada jueves a las 17:00.
+   No tienes que hacer nada mas.
+
+----------------------------------------
+Ejecutar a mano (sin programar)
+----------------------------------------
+
+Si quieres lanzar el newsletter cuando tu quieras:
+
+   scripts\ejecutar_semanal.bat
+
+(doble clic o desde la consola, desde la raiz del proyecto)
+
+----------------------------------------
+Quitar la tarea programada
+----------------------------------------
+
+Para dejar de ejecutar cada jueves, en una consola (cmd) ejecuta:
+
+   schtasks /delete /tn "Eventos Asturias - Newsletter semanal" /f
+
+========================================

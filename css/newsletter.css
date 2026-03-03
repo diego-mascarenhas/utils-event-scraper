@@ -1,0 +1,45 @@
+/**
+ * Estilos de referencia del newsletter (Eventos Asturias).
+ * El correo usa estilos inline por compatibilidad; esta hoja sirve para una versión web si se añade.
+ */
+body {
+  font-family: Segoe UI, Arial, sans-serif;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 1.5em;
+}
+h1 {
+  color: #333;
+}
+.lead {
+  margin-bottom: 1.5em;
+}
+ul.lista-eventos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.lista-eventos li {
+  margin-bottom: 1.75em;
+  padding-bottom: 1.25em;
+  border-bottom: 1px solid #eee;
+  line-height: 1.5;
+}
+.lista-eventos a {
+  color: #166;
+  text-decoration: none;
+}
+.lista-eventos .fuente {
+  color: #666;
+}
+.lista-eventos .desc {
+  margin: 0.35em 0 0 0;
+  color: #555;
+  font-size: 0.9em;
+  line-height: 1.4;
+}
+.footer {
+  color: #666;
+  font-size: 0.85em;
+  margin-top: 1.5em;
+}

@@ -1,0 +1,12 @@
+# Configuración con credenciales
+config/config.php
+scraper/.env
+
+# Python
+scraper/venv/
+scraper/__pycache__/
+scraper/extractors/__pycache__/
+*.pyc
+
+# Generados
+preview_newsletter.html

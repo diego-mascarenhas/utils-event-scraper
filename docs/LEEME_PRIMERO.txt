@@ -1,0 +1,61 @@
+========================================
+EVENTOS ASTURIAS - GUÍA RÁPIDA
+========================================
+
+--- LISTO PARA ENVIAR (checklist) ---
+ [ ] Scraper ejecutado al menos una vez (existe data\eventos.db y hay eventos).
+ [ ] Al menos un destinatario activo: scraper\gestionar_destinatarios.py list
+ [ ] Envío configurado:
+     - Si usas PHP: config\config.php con from_address; o SMTP si el servidor no envía mail().
+     - Si usas Python: scraper\.env con SMTP_USER, SMTP_PASSWORD (Gmail: contraseña de aplicación).
+ [ ] Probar: scripts\ejecutar_semanal.bat (o solo php\send_newsletter.php / scraper\send_newsletter.py).
+
+========================================
+
+Todo funciona con SQLite (no hace falta MySQL).
+Base de datos: data\eventos.db (en la raíz del proyecto; se crea al ejecutar el scraper).
+
+El boletín se envía a los destinatarios ACTIVOS en la BD.
+Para cambiar a quién llega: scraper\gestionar_destinatarios.py
+  list                    → ver destinatarios
+  set correo@ejemplo.com   → solo este recibe
+  add / remove            → añadir o quitar un correo
+
+========================================
+CONFIGURAR ENVÍO (remitente SMTP)
+========================================
+
+El programa necesita una cuenta para ENVIAR (remitente). Quien recibe se define en la BD (arriba).
+
+1. Abre: eventos-asturias\scraper\.env
+
+2. Rellena (cuenta que solo hará de remitente):
+   SMTP_USER=tu_cuenta@gmail.com
+   SMTP_PASSWORD=contraseña_de_aplicacion
+   EMAIL_FROM=tu_cuenta@gmail.com
+
+   Gmail: Google → Seguridad → Verificación en 2 pasos →
+   Contraseñas de aplicaciones → Generar.
+
+3. Ejecutar: scripts\ejecutar_semanal.bat
+
+========================================
+AUTOMATIZAR (cada jueves 17:00)
+========================================
+
+Ejecuta UNA VEZ (doble clic, o como administrador si da error):
+
+   scripts\programar_tarea_semanal.bat
+
+Eso crea una tarea en el Programador de tareas de Windows que lanza
+scraper + envio cada jueves a las 17:00. No tienes que hacer nada mas.
+
+Para quitar la tarea: schtasks /delete /tn "Eventos Asturias - Newsletter semanal" /f
+
+========================================
+SI PREFIERES MYSQL
+========================================
+
+scraper\.env: USE_SQLITE=0, MYSQL_USER, MYSQL_PASSWORD.
+Ejecutar: scripts\instalar_bd.bat
+config\config.php: 'driver' => 'mysql'.
